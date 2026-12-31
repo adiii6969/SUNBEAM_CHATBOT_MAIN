@@ -3,6 +3,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from langchain_huggingface import HuggingFaceEmbeddings
 import chromadb 
+from shared.retrieval import retrieve_documents
 
 #Step 1 : 
 #Project path
@@ -43,14 +44,20 @@ def retrieve_documents(question, k=3):
     return result
 
 if __name__ == "__main__":
-    question=input("\nAsk your question: ")
-    results=retrieve_documents(question)
-    print("\n==========RETRIEVED DOCUMENTS==========")
+
+    question = input("\nAsk your question: ")
+
+    results = retrieve_documents(question)
+
+    print("\n========== RETRIEVED DOCUMENTS ==========")
 
     for i, doc in enumerate(results["documents"][0]):
-        print(f"\nDocument {i+1}")
-        print("Internship: ",results["metadatas"][0][i]["internship"])
-        print("File: ",results["metadatas"][0][i]["file_name"])
-        print("Distance: ",results["distances"][0][i])
-        print("Content: ",doc)
+
+        metadata = results["metadatas"][0][i]
+
+        print(f"\nDocument {i + 1}")
+        print("Internship:", metadata["internship"])
+        print("File:", metadata["file_name"])
+        print("Distance:", results["distances"][0][i])
+        print("Content:", doc)
 
