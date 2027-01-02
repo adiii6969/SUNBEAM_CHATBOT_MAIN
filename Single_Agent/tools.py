@@ -1,4 +1,4 @@
-
+#UPDATED IMPLEMENTATION OF tools.py for SINGLE AGENT
 from langchain.tools import tool
 from RAG_Pipeline.retriever import retrieve_documents
 @tool
